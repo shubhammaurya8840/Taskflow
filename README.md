@@ -1,23 +1,57 @@
-# TaskFlow — Personal Task Manager
+# TaskFlow – MERN Stack Task Management Application
 
-MERN Stack: MongoDB Atlas · Express · React · Node.js
+A full-stack task management application built using the MERN stack (MongoDB, Express.js, React.js, and Node.js). The application enables users to create, manage, organize, and track daily tasks through a clean and responsive user interface.
+
+---
+
+## Live Demo
+
+**Frontend:** https://taskflowma.netlify.app
+
+**Backend API:** https://taskflow-backend-q539.onrender.com
+
+**GitHub Repository:** https://github.com/shubhammaurya8840/Taskflow
+
+---
+
+## Tech Stack
+
+### Frontend
+
+* React.js
+* Axios
+* CSS3
+
+### Backend
+
+* Node.js
+* Express.js
+
+### Database
+
+* MongoDB Atlas
+* Mongoose
+
+### Deployment
+
+* Netlify
+* Render
 
 ---
 
 ## Project Structure
 
-```
+```text
 taskflow/
 ├── backend/
-│   ├── config/db.js        # MongoDB connection
-│   ├── models/Task.js      # Mongoose schema
-│   ├── routes/tasks.js     # REST API routes
-│   ├── server.js           # Express entry point
-│   ├── .env                # Environment variables
+│   ├── config/db.js
+│   ├── models/Task.js
+│   ├── routes/tasks.js
+│   ├── server.js
 │   └── package.json
 │
 └── frontend/
-    ├── public/index.html
+    ├── public/
     ├── src/
     │   ├── components/
     │   │   ├── TaskCard.js
@@ -35,107 +69,176 @@ taskflow/
 
 ---
 
-## Run Locally
+## Features
 
-```bash
-# Step 1 — Backend
-cd backend
-npm install
-npm run dev
-# Runs on http://localhost:5000
-
-# Step 2 — Frontend (new terminal)
-cd frontend
-npm install
-npm start
-# Runs on http://localhost:3000
-```
+* Create, update and delete tasks
+* Mark tasks as completed or pending
+* Search tasks by title and description
+* Filter tasks by status
+* Dashboard statistics
+* Overdue task highlighting
+* Responsive design for desktop and mobile devices
+* Confirmation modal before deletion
+* Persistent data storage using MongoDB Atlas
+* RESTful API architecture
 
 ---
 
 ## API Endpoints
 
-| Method | Path                  | Description        |
-|--------|-----------------------|--------------------|
-| GET    | /api/tasks            | Get all tasks      |
-| GET    | /api/tasks?status=active | Filter by status |
-| GET    | /api/tasks?search=x   | Search tasks       |
-| GET    | /api/tasks/stats      | Get counts/stats   |
-| GET    | /api/tasks/:id        | Get single task    |
-| POST   | /api/tasks            | Create task        |
-| PUT    | /api/tasks/:id        | Update task        |
-| PATCH  | /api/tasks/:id/toggle | Toggle status      |
-| DELETE | /api/tasks/:id        | Delete task        |
+| Method | Endpoint                 | Description         |
+| ------ | ------------------------ | ------------------- |
+| GET    | /api/tasks               | Get all tasks       |
+| GET    | /api/tasks?status=active | Filter tasks        |
+| GET    | /api/tasks?search=text   | Search tasks        |
+| GET    | /api/tasks/stats         | Get task statistics |
+| GET    | /api/tasks/:id           | Get task by ID      |
+| POST   | /api/tasks               | Create a task       |
+| PUT    | /api/tasks/:id           | Update a task       |
+| PATCH  | /api/tasks/:id/toggle    | Toggle task status  |
+| DELETE | /api/tasks/:id           | Delete a task       |
 
 ---
 
-## Features
+## Installation & Setup
 
-- Add task with title, description, due date, priority
-- View all tasks sorted by newest first
-- Toggle complete / incomplete
-- Edit any field
-- Delete with confirmation
-- Filter: All / Active / Completed
-- Search by title or description
-- Stats: Total, Active, Done, Overdue
-- Overdue tasks highlighted
-- Empty state UI
-- Data persists via MongoDB Atlas
+### Clone Repository
 
----
+```bash
+git clone https://github.com/shubhammaurya8840/Taskflow.git
+cd Taskflow
+```
 
-## Deploy — Step by Step
+### Backend Setup
 
-### Backend → Render (free)
+```bash
+cd backend
+npm install
+npm run dev
+```
 
-1. Go to https://render.com → Sign up with GitHub
-2. New → Web Service → Connect your GitHub repo
-3. Settings:
-   - Root Directory: `backend`
-   - Build Command: `npm install`
-   - Start Command: `node server.js`
-4. Environment Variables → Add:
-   - `MONGO_URI` = your Atlas connection string
-   - `CLIENT_URL` = your Vercel frontend URL (add after frontend deploy)
-   - `PORT` = 5000
-5. Click Deploy → Copy the URL (e.g. https://taskflow-api.onrender.com)
+Backend runs on:
 
-### Frontend → Vercel (free)
+```text
+http://localhost:5000
+```
 
-1. Go to https://vercel.com → Sign up with GitHub
-2. New Project → Import your repo
-3. Settings:
-   - Root Directory: `frontend`
-   - Framework: Create React App
-4. Environment Variables → Add:
-   - `REACT_APP_API_URL` = your Render backend URL
-5. In `frontend/src/utils/api.js`, update baseURL:
-   ```js
-   baseURL: process.env.REACT_APP_API_URL || "/api"
-   ```
-6. Deploy → Copy your Vercel URL
-7. Go back to Render → Update `CLIENT_URL` to your Vercel URL
+### Frontend Setup
 
-### MongoDB Atlas — Network Access
+Open a new terminal:
 
-1. atlas.mongodb.com → Your Project → Network Access
-2. Add IP Address → Allow Access from Anywhere (0.0.0.0/0)
-3. Confirm
+```bash
+cd frontend
+npm install
+npm start
+```
+
+Frontend runs on:
+
+```text
+http://localhost:3000
+```
 
 ---
 
-## What to Submit
+## Environment Variables
 
-1. GitHub repo link (public)
-2. Vercel frontend URL
-3. Render backend URL
-4. This README covers everything the reviewer needs
+### Backend (.env)
+
+```env
+PORT=5000
+MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
+CLIENT_URL=http://localhost:3000
+```
+
+### Frontend (.env)
+
+```env
+REACT_APP_API_URL=http://localhost:5000/api
+```
 
 ---
 
-## Next Steps (with more time)
-- User login with JWT
-- Task drag-and-drop reorder
-- Email reminders for due dates
-- Dark mode toggle
+## Deployment
+
+### Backend – Render
+
+1. Create a Web Service on Render.
+2. Connect GitHub repository.
+3. Configure:
+
+```text
+Root Directory: backend
+Build Command: npm install
+Start Command: node server.js
+```
+
+Environment Variables:
+
+```env
+MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
+CLIENT_URL=YOUR_NETLIFY_URL
+NODE_ENV=production
+```
+
+---
+
+### Frontend – Netlify
+
+Build Settings:
+
+```text
+Base Directory: frontend
+Build Command: npm run build
+Publish Directory: build
+```
+
+Environment Variables:
+
+```env
+REACT_APP_API_URL=https://taskflow-backend-q539.onrender.com/api
+```
+
+---
+
+## Database Configuration
+
+MongoDB Atlas:
+
+1. Create a cluster.
+2. Create a database user.
+3. Add IP Access:
+
+```text
+0.0.0.0/0
+```
+
+4. Copy connection string and update `MONGO_URI`.
+
+---
+
+## Future Enhancements
+
+* JWT Authentication
+* User-specific task management
+* Dark Mode
+* Drag & Drop task reordering
+* Email reminders
+* Task categories and labels
+* Activity logs and analytics
+
+---
+
+## Author
+
+**Shubham Maurya**
+
+B.Tech Computer Science Engineering
+
+GitHub: https://github.com/shubhammaurya8840
+
+---
+
+## License
+
+This project is licensed under the MIT License.
